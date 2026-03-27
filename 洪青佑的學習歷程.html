@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洪青佑的學習歷程檔案 | 薇閣中學</title>
+    <!-- 引入 Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #002B5B; /* 薇閣深藍 */
+            --secondary-color: #C5A059; /* 優雅金 */
+            --accent-color: #00509e;
+            --bg-color: #F8F9FA;
+            --text-color: #2D3436;
+            --light-text: #636E72;
+            --card-bg: #FFFFFF;
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* 導覽列 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 18px 0;
+            z-index: 2000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 12px 0;
+            background-color: var(--primary-color);
+        }
+
+        nav.scrolled ul li a {
+            color: var(--white);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover { color: var(--secondary-color); }
+        nav ul li a:hover::after { width: 100%; }
+
+        /* 英雄區塊 */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 43, 91, 0.94), rgba(0, 20, 40, 0.88)), 
+                        url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 5px;
+            letter-spacing: 8px;
+            font-weight: 700;
+        }
+
+        .hero-content h3 {
+            font-size: 1.6rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .hero-description {
+            max-width: 750px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+            opacity: 0.85;
+            line-height: 1.9;
+        }
+
+        /* 關鍵字卡片 */
+        .keyword-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .keyword-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 12px;
+            width: 260px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .keyword-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+            border-color: var(--secondary-color);
+        }
+
+        .keyword-card h4 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        .keyword-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* 通用區塊樣式 */
+        section {
+            padding: 120px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* 卡片設計 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+        }
+
+        .card-content {
+            padding: 40px;
+            flex-grow: 1;
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: #F1F4F8;
+            color: var(--primary-color);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+
+        /* 列表樣式 */
+        .content-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .content-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: var(--light-text);
+        }
+
+        .content-list li::before {
+            content: '●';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .content-list b {
+            color: var(--primary-color);
+        }
+
+        /* 圖片佔位符 */
+        .img-box {
+            width: 100%;
+            height: 220px;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #eee;
+            background: linear-gradient(45deg, #f3f3f3 25%, #ededed 25%, #ededed 50%, #f3f3f3 50%, #f3f3f3 75%, #ededed 75%, #ededed 100%);
+            background-size: 20px 20px;
+        }
+
+        /* 特殊佈局：社會探究 */
+        .featured-card {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        /* 動畫效果 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        /* 響應式優化 */
+        @media (max-width: 968px) {
+            .featured-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 3.5rem; }
+            nav ul { gap: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2.5rem; letter-spacing: 4px; }
+            .hero-content h3 { font-size: 1.2rem; }
+            section { padding: 80px 20px; }
+            nav ul li a { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home">首頁</a></li>
+            <li><a href="#coursework">課程成果</a></li>
+            <li><a href="#service">社團與服務</a></li>
+            <li><a href="#camps">跨域參與</a></li>
+            <li><a href="#self-learning">自主學習</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="hero-content fade-in">
+            <h3>臺北市私立薇閣高級中學</h3>
+            <h1>洪青佑</h1>
+            <p class="hero-description">
+                社會觀察與精準執行力，我樂觀勤奮致力於透過實務研究探索未知，並展現商管領域不可或缺的細緻品質控管。
+            </p>
+            
+            <div class="keyword-container">
+                <div class="keyword-card">
+                    <h4>「洪」觀視野</h4>
+                    <p>觀看國際新聞，掌握世界的脈動。</p>
+                </div>
+                <div class="keyword-card">
+                    <h4>「青」楚分析</h4>
+                    <p>高中參與橋牌社擔任副社長，培養理性分析局面並與隊友合作，並於青年盃獲得乙組銅牌。</p>
+                </div>
+                <div class="keyword-card">
+                    <h4>「佑」憑有據</h4>
+                    <p>在社會探究時實地走訪北車訪問路人調查數據，在團隊中我也負責文獻探討，使報告具有深度與可信度，並取得優選成績。
+</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="coursework">
+        <div class="section-title fade-in">
+            <h2>課程學習成果：社會探究</h2>
+            <div class="underline"></div>
+        </div>
+        
+        <div class="card featured-card fade-in">
+            <div class="card-content">
+                <span class="card-tag">核心作品・社會探究與實作</span>
+                <h3>探討共享經濟與北捷租借服務的使用現況與挑戰 —— 以 Raingo 為例</h3>
+                
+                <div class="featured-grid">
+                    <div>
+                        <div class="img-box">
+                            <span style="font-size: 40px; margin-bottom: 10px;">☂️</span>
+                            [台北車站 Raingo 站點實地觀察紀錄]
+                        </div>
+                        <p style="margin-top:15px; font-size: 0.95rem;"><b>研究動機：</b> 觀察都市通勤者在極端天氣下的痛點，探討共享傘如何透過「使用權取代所有權」來達成環境友善與資源優化。</p>
+                    </div>
+                    <div>
+                        <ul class="content-list">
+                            <li><b>理論與現況：</b> 研讀共享經濟演進，將其與 <b>SDG 11 永續城市</b> 接軌，分析資源閒置能力的再利用機制。</li>
+                            <li><b>實證調查：</b> 針對主力通勤族進行問卷發放與深度訪談，分析使用者對租金與便利性的心理門檻與行為模式。</li>
+                            <li><b>數據洞察：</b> 發現站點密度與租借率之正相關性，據此提出結合北捷 App 聯名提醒與動態價格之優化建議。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="service" style="background-color: #f0f2f5;">
+        <div class="section-title fade-in">
+            <h2>社團與服務經驗</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="card-grid">
+            <!-- 藝文志工卡片 -->
+            <div class="card fade-in">
+                <div class="img-box" style="height: 180px;">
+                    <span style="font-size: 30px;">🎨</span>
+                    [藝文志工：作品佈置與維護工作紀錄]
+                </div>
+                <div class="card-content">
+                    <span class="card-tag">行政與執行・藝文志工</span>
+                    <h3>校園藝文環境佈置與維護</h3>
+                    <p>透過實際參與校園藝文活動的後端支援，我體會到一個成功專案仰賴的是<b>細膩的執行力與品質把關</b>。</p>
+                    <ul class="content-list">
+                        <li><b>品質監管：</b> 負責畢業海報分類與包膜，確保無氣泡、無摺痕，以嚴謹態度對待同學的心血作品。</li>
+                        <li><b>視覺平衡：</b> 協助得獎作品張貼，學習考量空間排列佈局與視覺美感，提升校園藝文氛圍。</li>
+                        <li><b>團隊協作：</b> 與夥伴分工佈置祈望亭，在壓力與繁瑣工作中維持高效率溝通，完成溫馨節慶空間。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 橋牌社卡片 -->
+            <div class="card fade-in">
+                <div class="img-box" style="height: 180px;">
+                    <span style="font-size: 30px;">🃏</span>
+                    [青年盃橋牌賽參賽影像紀錄]
+                </div>
+                <div class="card-content">
+                    <span class="card-tag">邏輯與策略・橋牌社副社長</span>
+                    <h3>博弈策略與機率決策</h3>
+                    <p>在牌局中訓練如何在壓力與資訊不對稱下進行精確計算，並將此邏輯應用於社團組織管理。</p>
+                    <ul class="content-list">
+                        <li>榮獲 <b>全國青年盃橋牌大賽 乙組銅牌</b>，展現冷靜分析與壓力抗衡能力。</li>
+                        <li>擔任 <b>副社長</b>，負責規劃社內課程並建立夥伴默契，顯著優化團隊決策效能。</li>
+                        <li>透過賽後檢討機制，將失敗經驗轉化為下一次叫牌與主導的數據參考。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="camps">
+        <div class="section-title fade-in">
+            <h2>跨領域營隊參與</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="card-grid">
+            <div class="card fade-in">
+                <div class="card-content">
+                    <span class="card-tag">商管經濟</span>
+                    <h3>玩遊戲學經濟營</h3>
+                    <p>透過高度擬真的賽局模擬實驗，體悟「比較利益原則」與「供需曲線」在真實市場競爭中的運作邏輯，強化對市場趨勢的敏感度。</p>
+                </div>
+            </div>
+            <div class="card fade-in">
+                <div class="card-content">
+                    <span class="card-tag">跨域科技</span>
+                    <h3>陽明交大生醫工程營</h3>
+                    <p>學習解析 3D 醫學影像，訓練高強度的空間想像力與精密構造分析。這項跨學科挑戰強化了我處理複雜資訊結構的邏輯思維力。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="self-learning">
+        <div class="section-title fade-in">
+            <h2>自主學習與未來展望</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="card fade-in" style="max-width: 850px; margin: 0 auto; border: 2px solid var(--secondary-color);">
+            <div class="card-content" style="text-align: center;">
+                <span class="card-tag">技術進修</span>
+                <h3>數據分析與 Python 視覺化</h3>
+                <p style="margin-bottom: 25px; text-align: left;">
+                    自學<b>基礎Python程式語言</b>，我希望未來能將社會觀察與調查數據轉化為可視化圖表，讓問題核心更易於被理解。未來，我希望成為團隊中那個既懂宏觀策略、又能精準把關微觀細節的可靠後盾。
+                </p>
+                <div class="img-box" style="height: 120px; background: rgba(0,0,0,0.02); border: 1px dashed var(--secondary-color);">
+                    <span style="font-size: 24px;">📊</span>
+                    [自學成果：Python 數據清單與分析圖表展示區]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">HUNG CHING-YU</div>
+        <p>樂觀勤奮、認真負責、團隊合作、資料整合</p>
+        <p style="margin-top: 30px;">&copy; 2026 洪青佑的學習歷程檔案 | 臺北市私立薇閣高級中學</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 捲動監聽
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 80) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 漸入動畫 (Intersection Observer)
+            const observerOptions = {
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+            // 平滑捲動
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    const offset = 80;
+                    const bodyRect = document.body.getBoundingClientRect().top;
+                    const elementRect = targetSection.getBoundingClientRect().top;
+                    const elementPosition = elementRect - bodyRect;
+                    const offsetPosition = elementPosition - offset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
